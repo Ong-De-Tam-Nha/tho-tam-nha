@@ -15,6 +15,155 @@
         .clip-ribbon {
             clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%);
         }
+
+        /* POPUP OVERLAY */
+        #order-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #order-overlay.active {
+            display: flex;
+        }
+        #order-modal {
+            background: #FDF8ED;
+            border-radius: 16px;
+            border: 4px solid #3B4C28;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: popIn 0.25s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1);    opacity: 1; }
+        }
+        .modal-header {
+            background: #3B4C28;
+            color: #FDF8ED;
+            padding: 16px 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body { padding: 20px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            color: #3B4C28;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #b08960;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #292524;
+            box-sizing: border-box;
+            transition: border-color .2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3B4C28;
+        }
+        .btn-submit {
+            width: 100%;
+            background: #3B4C28;
+            color: #FDF8ED;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background .2s;
+            margin-top: 6px;
+        }
+        .btn-submit:hover { background: #4A5D23; }
+        .btn-close {
+            background: none;
+            border: none;
+            color: #FDF8ED;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+        }
+        /* SUCCESS VIEW */
+        #success-view { display: none; }
+        #success-view.active { display: block; }
+        #form-view { display: block; }
+        #form-view.hidden { display: none; }
+        .success-box {
+            background: #f0fdf4;
+            border: 2px solid #16a34a;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #14532d;
+            white-space: pre-line;
+            line-height: 1.7;
+        }
+        .btn-zalo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #0068FF;
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .btn-zalo:hover { background: #0054cc; }
+        .btn-back {
+            width: 100%;
+            background: #e7e5e4;
+            color: #292524;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .copied-toast {
+            display: none;
+            background: #16a34a;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .copied-toast.show { display: block; }
     </style>
 </head>
 
@@ -183,11 +332,11 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="https://zalo.me/0937515020" target="_blank"
-                        class="flex bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer">
-                        <div class="bg-[#2D3A1E] px-3 py-2">GIÁ:</div>
+                    <button onclick="openOrder('THỎ CON','tho-con')"
+                        class="flex w-full bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer" style="max-width:calc(100% - 16px)">
+                        <div class="bg-[#2D3A1E] px-3 py-2 flex-shrink-0">GIÁ:</div>
                         <div class="px-3 py-2 text-[#FDF8ED] flex-grow text-center">150.000Đ/CẶP</div>
-                    </a>
+                    </button>
                 </div>
 
                 <!-- Sản phẩm 2 -->
@@ -221,11 +370,11 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="https://zalo.me/0937515020" target="_blank"
-                        class="flex bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer">
-                        <div class="bg-[#2D3A1E] px-3 py-2">GIÁ:</div>
+                    <button onclick="openOrder('THỎ NÁI','tho-nai')"
+                        class="flex w-full bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer" style="max-width:calc(100% - 16px)">
+                        <div class="bg-[#2D3A1E] px-3 py-2 flex-shrink-0">GIÁ:</div>
                         <div class="px-3 py-2 text-[#FDF8ED] flex-grow text-center">120.000Đ/KG</div>
-                    </a>
+                    </button>
                 </div>
 
                 <!-- Sản phẩm 3 -->
@@ -264,11 +413,11 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="https://zalo.me/0937515020" target="_blank"
-                        class="flex bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer">
-                        <div class="bg-[#2D3A1E] px-3 py-2">GIÁ:</div>
+                    <button onclick="openOrder('THỎ THỊT','tho-thit')"
+                        class="flex w-full bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer" style="max-width:calc(100% - 16px)">
+                        <div class="bg-[#2D3A1E] px-3 py-2 flex-shrink-0">GIÁ:</div>
                         <div class="px-3 py-2 text-[#FDF8ED] flex-grow text-center">70.000Đ/KG</div>
-                    </a>
+                    </button>
                 </div>
 
                 <!-- Sản phẩm 4 -->
@@ -300,11 +449,11 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="https://zalo.me/0937515020" target="_blank"
-                        class="flex bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer">
-                        <div class="bg-[#2D3A1E] px-3 py-2">GIÁ:</div>
+                    <button onclick="openOrder('THỎ QUAY NGUYÊN CON','tho-quay')"
+                        class="flex w-full bg-[#3B4C28] text-white text-sm font-bold uppercase rounded-b-xl mx-2 mb-2 overflow-hidden shadow-inner border border-[#2D3A1E] hover:bg-[#4A5D23] transition-colors cursor-pointer" style="max-width:calc(100% - 16px)">
+                        <div class="bg-[#2D3A1E] px-3 py-2 flex-shrink-0">GIÁ:</div>
                         <div class="px-3 py-2 text-[#FDF8ED] flex-grow text-center">LIÊN HỆ</div>
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
@@ -479,6 +628,222 @@
     <!-- Script khởi tạo các icon của Lucide -->
     <script>
         lucide.createIcons();
+    </script>
+
+    <!-- ================= ORDER POPUP ================= -->
+    <div id="order-overlay" onclick="handleOverlayClick(event)">
+        <div id="order-modal">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px;opacity:.75;letter-spacing:1px">ĐẶT HÀNG</div>
+                    <div id="modal-title" style="font-size:18px;font-weight:800;letter-spacing:.5px"></div>
+                </div>
+                <button class="btn-close" onclick="closeOrder()">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <!-- FORM VIEW -->
+                <div id="form-view">
+                    <p style="font-size:13px;color:#78716c;margin-bottom:14px">
+                        Điền thông tin bên dưới, farm sẽ liên hệ xác nhận đơn hàng sớm nhất!
+                    </p>
+                    <div id="dynamic-fields"></div>
+                    <div class="form-group">
+                        <label>Họ tên *</label>
+                        <input type="text" id="f-name" placeholder="Nguyễn Văn A">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại *</label>
+                        <input type="tel" id="f-phone" placeholder="0901 234 567">
+                    </div>
+                    <div class="form-group">
+                        <label>Địa chỉ nhận hàng *</label>
+                        <textarea id="f-address" rows="2" placeholder="Số nhà, đường, xã/phường, tỉnh/thành..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú thêm (nếu có)</label>
+                        <textarea id="f-note" rows="2" placeholder="Ví dụ: giao buổi sáng, đóng gói kỹ..."></textarea>
+                    </div>
+                    <div id="form-error" style="color:#dc2626;font-size:13px;font-weight:600;margin-bottom:10px;display:none"></div>
+                    <button class="btn-submit" onclick="submitOrder()">📋 XEM TÓM TẮT ĐƠN HÀNG</button>
+                </div>
+
+                <!-- SUCCESS VIEW -->
+                <div id="success-view">
+                    <p style="font-size:13px;font-weight:700;color:#3B4C28;margin-bottom:10px">✅ Thông tin đơn hàng của bạn:</p>
+                    <div class="success-box" id="order-summary"></div>
+                    <p style="font-size:12px;color:#78716c;margin-bottom:6px;text-align:center">
+                        Bấm nút bên dưới để nhắn Zalo cho farm. Thông tin đơn hàng đã được sao chép — chỉ cần dán vào Zalo!
+                    </p>
+                    <div id="copied-toast" class="copied-toast">✅ Đã sao chép thông tin đơn hàng!</div>
+                    <a id="zalo-link" href="#" target="_blank" class="btn-zalo">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#0068FF"/><text x="5" y="28" font-size="18" fill="white" font-weight="bold">Z</text></svg>
+                        NHẮN ZALO CHO FARM
+                    </a>
+                    <button class="btn-back" onclick="backToForm()">← Sửa lại thông tin</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ZALO_NUMBER = '0937515020';
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyolbyAsdkmhFdTUTbC_EQ50dnyPNt5pbqBYOX31SM0me9uRecO1LT03nJ-oOt1-KnH/exec';
+        let currentProduct = '';
+        let currentType = '';
+
+        const productFields = {
+            'tho-con': [
+                { id: 'f-qty', label: 'Số cặp muốn mua *', type: 'number', placeholder: 'Ví dụ: 2', unit: 'cặp' }
+            ],
+            'tho-nai': [
+                { id: 'f-qty', label: 'Số con muốn mua *', type: 'number', placeholder: 'Ví dụ: 3', unit: 'con' },
+                { id: 'f-weight', label: 'Yêu cầu trọng lượng', type: 'text', placeholder: 'Ví dụ: từ 2.6 kg trở lên', unit: '' }
+            ],
+            'tho-thit': [
+                { id: 'f-kg', label: 'Số kg cần mua *', type: 'number', placeholder: 'Ví dụ: 5', unit: 'kg' },
+                { id: 'f-form', label: 'Hình thức', type: 'select', options: ['Thỏ nguyên con (chưa làm thịt)', 'Thỏ đã làm sạch', 'Thỏ chặt miếng sẵn'] }
+            ],
+            'tho-quay': [
+                { id: 'f-qty', label: 'Số con cần đặt *', type: 'number', placeholder: 'Ví dụ: 2', unit: 'con' },
+                { id: 'f-occasion', label: 'Dịp / Mục đích', type: 'text', placeholder: 'Ví dụ: tiệc sinh nhật, đám cưới, nhà hàng...' },
+                { id: 'f-date', label: 'Ngày cần nhận', type: 'text', placeholder: 'Ví dụ: 28/06/2026 buổi sáng' }
+            ]
+        };
+
+        function openOrder(productName, productType) {
+            currentProduct = productName;
+            currentType = productType;
+            document.getElementById('modal-title').textContent = productName;
+
+            // Render dynamic fields
+            const container = document.getElementById('dynamic-fields');
+            const fields = productFields[productType] || [];
+            container.innerHTML = fields.map(f => {
+                if (f.type === 'select') {
+                    return `<div class="form-group">
+                        <label>${f.label}</label>
+                        <select id="${f.id}">
+                            ${f.options.map(o => `<option>${o}</option>`).join('')}
+                        </select>
+                    </div>`;
+                }
+                return `<div class="form-group">
+                    <label>${f.label}</label>
+                    <input type="${f.type}" id="${f.id}" placeholder="${f.placeholder}">
+                </div>`;
+            }).join('');
+
+            // Reset views
+            document.getElementById('form-view').classList.remove('hidden');
+            document.getElementById('success-view').classList.remove('active');
+            document.getElementById('form-error').style.display = 'none';
+
+            document.getElementById('f-name').value = '';
+            document.getElementById('f-phone').value = '';
+            document.getElementById('f-address').value = '';
+            document.getElementById('f-note').value = '';
+
+            document.getElementById('order-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrder() {
+            document.getElementById('order-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target === document.getElementById('order-overlay')) closeOrder();
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('f-name').value.trim();
+            const phone = document.getElementById('f-phone').value.trim();
+            const address = document.getElementById('f-address').value.trim();
+            const errEl = document.getElementById('form-error');
+
+            if (!name || !phone || !address) {
+                errEl.textContent = '⚠️ Vui lòng điền đầy đủ: Họ tên, Số điện thoại, Địa chỉ.';
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!/^[0-9]{9,11}$/.test(phone.replace(/\s/g,''))) {
+                errEl.textContent = '⚠️ Số điện thoại không hợp lệ.';
+                errEl.style.display = 'block';
+                return;
+            }
+            errEl.style.display = 'none';
+
+            // Build message
+            const fields = productFields[currentType] || [];
+            let details = '';
+            fields.forEach(f => {
+                const el = document.getElementById(f.id);
+                if (el && el.value.trim()) {
+                    const label = f.label.replace(' *','');
+                    details += `• ${label}: ${el.value.trim()}${f.unit ? ' ' + f.unit : ''}\n`;
+                }
+            });
+
+            const note = document.getElementById('f-note').value.trim();
+            const msg =
+`📦 ĐƠN HÀNG MỚI - ${currentProduct}
+────────────────────
+${details}👤 Họ tên: ${name}
+📞 SĐT: ${phone}
+📍 Địa chỉ: ${address}${note ? '\n📝 Ghi chú: ' + note : ''}
+────────────────────
+(Gửi từ website Thỏ Tươi Farm)`;
+
+            document.getElementById('order-summary').textContent = msg;
+
+            // Copy to clipboard
+            try {
+                navigator.clipboard.writeText(msg).then(() => {
+                    const toast = document.getElementById('copied-toast');
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 3000);
+                });
+            } catch(e) {}
+
+            document.getElementById('zalo-link').href = `https://zalo.me/${ZALO_NUMBER}`;
+
+            // Gửi lên Google Sheet
+            const detailLines = [];
+            (productFields[currentType] || []).forEach(f => {
+                const el = document.getElementById(f.id);
+                if (el && el.value.trim()) {
+                    detailLines.push(`${f.label.replace(' *','')}: ${el.value.trim()}${f.unit ? ' '+f.unit : ''}`);
+                }
+            });
+
+            fetch(SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    product: currentProduct,
+                    details: detailLines.join(' | '),
+                    name,
+                    phone,
+                    address,
+                    note: document.getElementById('f-note').value.trim()
+                })
+            }).catch(() => {});
+
+            document.getElementById('form-view').classList.add('hidden');
+            document.getElementById('success-view').classList.add('active');
+        }
+
+        function backToForm() {
+            document.getElementById('success-view').classList.remove('active');
+            document.getElementById('form-view').classList.remove('hidden');
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOrder(); });
     </script>
 </body>
 
